@@ -32,7 +32,13 @@ class Character(pg.sprite.Sprite):
         super().__init__()
         self.name = name
         self.sprites = sprites_dir
+        self.face_direction = 'down'
+        self.current_sprite = 0
         self.image = ('down', 0)
+        self.is_moving = False
+        self.current_animation_step = 0
+        self.max_animation_steps = 8
+        self._rect = self.image.get_rect()
         self.rect.x = pos[0]
         self.rect.y = pos[1]
         self.speed = 4
@@ -69,20 +75,42 @@ class Character(pg.sprite.Sprite):
     def image(self, args):
         (direction, idx) = args
         self._image = self.sprites[direction][idx]
-        self._rect = self.image.get_rect()
 
     @property
     def rect(self):
         return self._rect
 
-    def move(self, direction: str):
+    def step(self, direction, step_number):
+        # change the active image sprite
         current_sprites = self.sprites[direction]
         num_sprites = len(current_sprites)
-        idx = (current_sprites.index(self.image) + 1) % num_sprites
-        self.image = (direction, idx)    
+        next_step = (step_number + 1) % num_sprites
+        self.image = (direction, next_step)
 
-    def update(self, screen):
-        screen.blit(self.image, self.rect)   
+        # change the rect location
+        if direction == "up":
+            self._rect.y -= self.speed    
+        elif direction == "down":
+            self._rect.y += self.speed
+        elif direction == "left":
+            self._rect.x -= self.speed
+        elif direction == "right":
+            self._rect.x += self.speed    
+
+    def move(self, direction: str):
+        self.is_moving = True
+        self.face_direction = direction
+        self.current_animation_step = 0
+        
+    def update(self):
+        if self.is_moving == True:
+            if self.current_animation_step < self.max_animation_steps:
+                self.current_animation_step += 1
+                self.step(self.face_direction, self.current_animation_step)
+            else:
+                self.is_moving = False
+                self.image = (self.face_direction, 0)
+
         
 class Alice(Character):
     def __init__(self, x, y):
