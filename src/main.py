@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 
+from objects.character import *
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -14,6 +15,15 @@ def main():
     background = background.convert()
     background.fill((0, 0, 0))
     screen.blit(background, (0, 0))
+
+    # Player initialization
+    bob = Bob(10, 10)
+    bob.update(screen)
+    alice = Alice(100, 100)
+    alice.update(screen)
+    zombie = Zombie(200, 200)
+    zombie.update(screen)
+    # update the whole screen
     pg.display.update(screen)
 
     # Main game loop:
