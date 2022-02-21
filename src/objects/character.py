@@ -31,33 +31,20 @@ class Character(pg.sprite.Sprite):
     def __init__(self, name, sprites_dir, pos):
         super().__init__()
         self.name = name
-        self.sprites = sprites_dir
+        self.sprites = self.load_sprites(sprites_dir)
         self.face_direction = 'down'
         self.current_sprite = 0
-        self.image = ('down', 0)
+        self.image = self.sprites[self.face_direction][self.current_sprite]
+        self.rect = self.image.get_rect()
+        self.rect.x = pos[0]
+        self.rect.y = pos[1]
         self.is_moving = False
         self.current_animation_step = 0
         self.max_animation_steps = 8
-        self._rect = self.image.get_rect()
-        self.rect.x = pos[0]
-        self.rect.y = pos[1]
         self.speed = 4
-        
-    @property
-    def name(self) -> str:
-        return self._name
 
-    @name.setter
-    def name(self, n: str):
-        self._name = n
-
-    @property
-    def sprites(self) -> dict:
-        return self._sprites
-
-    @sprites.setter
-    def sprites(self, directory: str):
-        self._sprites = dict()
+    def load_sprites(self, directory: str):
+        sprites_dict = dict()
         for direction in sprites_files:
             sprites = list()
             for sp in sprites_files[direction]:
@@ -65,37 +52,24 @@ class Character(pg.sprite.Sprite):
                     sprites.append( pg.image.load(f'{directory}/{sp}') )
                 except:
                     pass
-            self._sprites[direction] = sprites
+            sprites_dict[direction] = sprites
+        return sprites_dict
 
-    @property
-    def image(self):
-        return self._image
-
-    @image.setter
-    def image(self, args):
-        (direction, idx) = args
-        self._image = self.sprites[direction][idx]
-
-    @property
-    def rect(self):
-        return self._rect
-
-    def step(self, direction, step_number):
+    def step(self, step_number):
         # change the active image sprite
-        current_sprites = self.sprites[direction]
-        num_sprites = len(current_sprites)
+        num_sprites = len(self.sprites[self.face_direction])
         next_step = (step_number + 1) % num_sprites
-        self.image = (direction, next_step)
+        self.image = self.sprites[self.face_direction][next_step]
 
         # change the rect location
-        if direction == "up":
-            self._rect.y -= self.speed    
-        elif direction == "down":
-            self._rect.y += self.speed
-        elif direction == "left":
-            self._rect.x -= self.speed
-        elif direction == "right":
-            self._rect.x += self.speed    
+        if self.face_direction == "up":
+            self.rect.y -= self.speed    
+        elif self.face_direction == "down":
+            self.rect.y += self.speed
+        elif self.face_direction == "left":
+            self.rect.x -= self.speed
+        elif self.face_direction == "right":
+            self.rect.x += self.speed    
 
     def move(self, direction: str):
         self.is_moving = True
@@ -106,10 +80,10 @@ class Character(pg.sprite.Sprite):
         if self.is_moving == True:
             if self.current_animation_step < self.max_animation_steps:
                 self.current_animation_step += 1
-                self.step(self.face_direction, self.current_animation_step)
+                self.step(self.current_animation_step)
             else:
                 self.is_moving = False
-                self.image = (self.face_direction, 0)
+                self.image = self.sprites[self.face_direction][0]
 
         
 class Alice(Character):
