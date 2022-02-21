@@ -58,6 +58,7 @@ def main():
         moving_sprites.update()
         moving_sprites.draw(screen)
         pg.display.flip()
+        pg.time.delay(75)
                 
 def move_character(screen, character, direction):
     character.move(direction)
