@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 from objects.character import *
+from objects.wall import Wall
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -24,6 +25,13 @@ def main():
     moving_sprites.add(alice)
     moving_sprites.add(bob)
     moving_sprites.add(zombie)
+
+    # Map:
+    w1 = Wall(20, 20, is_visible=True)
+    w2 = Wall(25, 25, is_visible=False)
+    land = pg.sprite.Group()
+    land.add(w1)
+    land.add(w2)
 
     # update the whole screen
     pg.display.update(screen)
@@ -55,6 +63,8 @@ def main():
                     move_character(screen, bob, "down")
         # Drawing
         screen.blit(background, (0, 0))
+        land.update()
+        land.draw(screen)
         moving_sprites.update()
         moving_sprites.draw(screen)
         pg.display.flip()
