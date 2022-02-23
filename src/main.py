@@ -3,6 +3,7 @@
 from objects.character import *
 from objects.wall import Wall
 from objects.door import Door
+from objects.key import Key
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -38,6 +39,11 @@ def main():
     land.add(d1)
     land.add(d2)
 
+    # Objects:
+    k = Key(150, 150)
+    objects = pg.sprite.Group()
+    objects.add(k)
+
     # update the whole screen
     pg.display.update(screen)
 
@@ -70,6 +76,8 @@ def main():
         screen.blit(background, (0, 0))
         land.update()
         land.draw(screen)
+        objects.update()
+        objects.draw(screen)
         moving_sprites.update()
         moving_sprites.draw(screen)
         pg.display.flip()
