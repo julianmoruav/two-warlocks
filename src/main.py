@@ -2,6 +2,7 @@
 
 from objects.character import *
 from objects.wall import Wall
+from objects.door import Door
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -29,9 +30,13 @@ def main():
     # Map:
     w1 = Wall(20, 20, is_visible=True)
     w2 = Wall(25, 25, is_visible=False)
+    d1 = Door(400, 400, is_locked=True)
+    d2 = Door(300, 300, is_locked=False)
     land = pg.sprite.Group()
     land.add(w1)
     land.add(w2)
+    land.add(d1)
+    land.add(d2)
 
     # update the whole screen
     pg.display.update(screen)
