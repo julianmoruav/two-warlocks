@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 
+from objects.character import *
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -14,6 +15,17 @@ def main():
     background = background.convert()
     background.fill((0, 0, 0))
     screen.blit(background, (0, 0))
+
+    # Player initialization
+    alice = Alice(100, 100)
+    bob = Bob(10, 10)
+    zombie = Zombie(200, 200)
+    moving_sprites = pg.sprite.Group()
+    moving_sprites.add(alice)
+    moving_sprites.add(bob)
+    moving_sprites.add(zombie)
+
+    # update the whole screen
     pg.display.update(screen)
 
     # Main game loop:
@@ -22,6 +34,36 @@ def main():
             if event.type == QUIT:
                 pg.quit()
                 sys.exit()
+            elif (event.type == pg.KEYDOWN):
+                # Alice
+                if event.key == K_a:
+                    move_character(screen, alice, "left")
+                elif event.key == K_d:
+                    move_character(screen, alice, "right")
+                elif event.key == K_w:
+                    move_character(screen, alice, "up")
+                elif event.key == K_s:
+                    move_character(screen, alice, "down")        
+                # Bob
+                if event.key == K_LEFT:
+                    move_character(screen, bob, "left")
+                elif event.key == K_RIGHT:
+                    move_character(screen, bob, "right")
+                elif event.key == K_UP:
+                    move_character(screen, bob, "up")
+                elif event.key == K_DOWN:
+                    move_character(screen, bob, "down")
+        # Drawing
+        screen.blit(background, (0, 0))
+        moving_sprites.update()
+        moving_sprites.draw(screen)
+        pg.display.flip()
+        pg.time.delay(75)
+                
+def move_character(screen, character, direction):
+    character.move(direction)
+    pg.display.update(screen)
+
 
 if __name__ == '__main__':
     main()
