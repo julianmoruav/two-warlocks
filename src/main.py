@@ -3,7 +3,7 @@
 from objects.character import *
 from objects.wall import Wall
 from objects.door import Door
-# from objects.item import *
+from objects.item import *
 from objects.floor import Floor
 import pygame as pg
 from pygame.locals import *
@@ -25,27 +25,32 @@ def main():
     bob = Bob(10, 10)
     zombie = Zombie(200, 200)
     moving_sprites = pg.sprite.Group()
-    moving_sprites.add(alice)
-    moving_sprites.add(bob)
-    moving_sprites.add(zombie)
+    moving_sprites.add([alice, bob, zombie])
 
     # Map:
     w1 = Wall(20, 20, is_visible=True)
     w2 = Wall(25, 25, is_visible=False)
     d1 = Door(400, 400, is_locked=True)
     d2 = Door(300, 300, is_locked=False)
-    f1 = Floor(15, 150)
+    f1 = Floor(10, 150)
+    f2 = Floor(50, 150)
+    f3 = Floor(90, 150)
+    f4 = Floor(130, 150)
+    f5 = Floor(170, 150)
+    f6 = Floor(210, 150)
     land = pg.sprite.Group()
-    land.add(w1)
-    land.add(w2)
-    land.add(d1)
-    land.add(d2)
-    land.add(f1)
+    land.add([w1, w2, d1, d2, f1, f2, f3, f4, f5, f6])
 
     # Objects:
-    # k = Key(150, 150)
-    # objects = pg.sprite.Group()
-    # objects.add(k)
+    k = Key(f1)
+    c3 = Coin(3, f2)
+    c5 = Coin(5, f3)
+    t1 = Trapdoor(f4)
+    t2 = Trapdoor(f5)
+    b = Button([t1, t2], f6)
+    b.press()
+    objects = pg.sprite.Group()
+    objects.add([k, c3, c5, t1, t2])
 
     # update the whole screen
     pg.display.update(screen)
@@ -79,8 +84,8 @@ def main():
         screen.blit(background, (0, 0))
         land.update()
         land.draw(screen)
-        # objects.update()
-        # objects.draw(screen)
+        objects.update()
+        objects.draw(screen)
         moving_sprites.update()
         moving_sprites.draw(screen)
         pg.display.flip()
