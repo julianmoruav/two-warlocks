@@ -64,22 +64,22 @@ def main():
             elif (event.type == pg.KEYDOWN):
                 # Alice
                 if event.key == K_a:
-                    move_character(screen, alice, "left")
+                    alice.move('left')
                 elif event.key == K_d:
-                    move_character(screen, alice, "right")
+                    alice.move('right')
                 elif event.key == K_w:
-                    move_character(screen, alice, "up")
+                    alice.move('up')
                 elif event.key == K_s:
-                    move_character(screen, alice, "down")        
+                    alice.move('down')
                 # Bob
                 if event.key == K_LEFT:
-                    move_character(screen, bob, "left")
+                    bob.move('left')
                 elif event.key == K_RIGHT:
-                    move_character(screen, bob, "right")
+                    bob.move('right')
                 elif event.key == K_UP:
-                    move_character(screen, bob, "up")
+                    bob.move('up')
                 elif event.key == K_DOWN:
-                    move_character(screen, bob, "down")
+                    bob.move('down')
         # Drawing
         screen.blit(background, (0, 0))
         land.update()
@@ -90,11 +90,6 @@ def main():
         moving_sprites.draw(screen)
         pg.display.flip()
         pg.time.delay(75)
-                
-def move_character(screen, character, direction):
-    character.move(direction)
-    pg.display.update(screen)
-
 
 if __name__ == '__main__':
     main()
