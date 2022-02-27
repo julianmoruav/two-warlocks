@@ -3,7 +3,8 @@
 from objects.character import *
 from objects.wall import Wall
 from objects.door import Door
-from objects.key import Key
+# from objects.item import *
+from objects.floor import Floor
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -33,16 +34,18 @@ def main():
     w2 = Wall(25, 25, is_visible=False)
     d1 = Door(400, 400, is_locked=True)
     d2 = Door(300, 300, is_locked=False)
+    f1 = Floor(15, 150)
     land = pg.sprite.Group()
     land.add(w1)
     land.add(w2)
     land.add(d1)
     land.add(d2)
+    land.add(f1)
 
     # Objects:
-    k = Key(150, 150)
-    objects = pg.sprite.Group()
-    objects.add(k)
+    # k = Key(150, 150)
+    # objects = pg.sprite.Group()
+    # objects.add(k)
 
     # update the whole screen
     pg.display.update(screen)
@@ -76,8 +79,8 @@ def main():
         screen.blit(background, (0, 0))
         land.update()
         land.draw(screen)
-        objects.update()
-        objects.draw(screen)
+        # objects.update()
+        # objects.draw(screen)
         moving_sprites.update()
         moving_sprites.draw(screen)
         pg.display.flip()
