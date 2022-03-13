@@ -1,6 +1,12 @@
 #!/usr/bin/python3
 
 from objects.character import *
+from objects.wall import Wall
+from objects.door import Door
+from objects.item import *
+from objects.floor import Floor
+from objects.life import Life
+
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -21,9 +27,38 @@ def main():
     bob = Bob(10, 10)
     zombie = Zombie(200, 200)
     moving_sprites = pg.sprite.Group()
-    moving_sprites.add(alice)
-    moving_sprites.add(bob)
-    moving_sprites.add(zombie)
+    moving_sprites.add([alice, bob, zombie])
+
+    # Map:
+    w1 = Wall(20, 20, is_visible=True)
+    w2 = Wall(25, 25, is_visible=False)
+    d1 = Door(400, 400, is_locked=True)
+    d2 = Door(300, 300, is_locked=False)
+    f1 = Floor(10, 150)
+    f2 = Floor(50, 150)
+    f3 = Floor(90, 150)
+    f4 = Floor(130, 150)
+    f5 = Floor(170, 150)
+    f6 = Floor(210, 150)
+    l0 = Life(500, 500, val=0)
+    l1 = Life(550, 500, val=1)
+    l2 = Life(600, 500, val=2)
+    l3 = Life(650, 500, val=3)
+    l4 = Life(700, 500, val=4)
+    l5 = Life(750, 500, val=5)
+    land = pg.sprite.Group()
+    land.add([w1, w2, d1, d2, f1, f2, f3, f4, f5, f6, l0, l1, l2, l3, l4, l5])
+
+    # Objects:
+    k = Key(f1)
+    c3 = Coin(3, f2)
+    c5 = Coin(5, f3)
+    t1 = Trapdoor(f4)
+    t2 = Trapdoor(f5)
+    b = Button([t1, t2], f6)
+    b.press()
+    objects = pg.sprite.Group()
+    objects.add([k, c3, c5, t1, t2])
 
     # update the whole screen
     pg.display.update(screen)
@@ -37,33 +72,32 @@ def main():
             elif (event.type == pg.KEYDOWN):
                 # Alice
                 if event.key == K_a:
-                    move_character(screen, alice, "left")
+                    alice.move('left')
                 elif event.key == K_d:
-                    move_character(screen, alice, "right")
+                    alice.move('right')
                 elif event.key == K_w:
-                    move_character(screen, alice, "up")
+                    alice.move('up')
                 elif event.key == K_s:
-                    move_character(screen, alice, "down")        
+                    alice.move('down')
                 # Bob
                 if event.key == K_LEFT:
-                    move_character(screen, bob, "left")
+                    bob.move('left')
                 elif event.key == K_RIGHT:
-                    move_character(screen, bob, "right")
+                    bob.move('right')
                 elif event.key == K_UP:
-                    move_character(screen, bob, "up")
+                    bob.move('up')
                 elif event.key == K_DOWN:
-                    move_character(screen, bob, "down")
+                    bob.move('down')
         # Drawing
         screen.blit(background, (0, 0))
+        land.update()
+        land.draw(screen)
+        objects.update()
+        objects.draw(screen)
         moving_sprites.update()
         moving_sprites.draw(screen)
         pg.display.flip()
         pg.time.delay(75)
-                
-def move_character(screen, character, direction):
-    character.move(direction)
-    pg.display.update(screen)
-
 
 if __name__ == '__main__':
     main()
