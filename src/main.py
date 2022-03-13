@@ -5,6 +5,8 @@ from objects.wall import Wall
 from objects.door import Door
 from objects.item import *
 from objects.floor import Floor
+from objects.life import Life
+
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -38,8 +40,14 @@ def main():
     f4 = Floor(130, 150)
     f5 = Floor(170, 150)
     f6 = Floor(210, 150)
+    l0 = Life(500, 500, val=0)
+    l1 = Life(550, 500, val=1)
+    l2 = Life(600, 500, val=2)
+    l3 = Life(650, 500, val=3)
+    l4 = Life(700, 500, val=4)
+    l5 = Life(750, 500, val=5)
     land = pg.sprite.Group()
-    land.add([w1, w2, d1, d2, f1, f2, f3, f4, f5, f6])
+    land.add([w1, w2, d1, d2, f1, f2, f3, f4, f5, f6, l0, l1, l2, l3, l4, l5])
 
     # Objects:
     k = Key(f1)
