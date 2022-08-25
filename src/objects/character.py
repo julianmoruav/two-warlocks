@@ -89,25 +89,25 @@ class Character(pg.sprite.Sprite):
 class Alice(Character):
     def __init__(self, x, y):
         super().__init__(
-            name = 'M',
+            name = 'A',
             # TODO: draw sprites for Alice
             sprites_dir = '../assets/bob',
-            pos = (x, y)
+            pos = (x+4, y+4) # +4 is a workaround to center sprite on floor
         )
 
 class Bob(Character):
     def __init__(self, x, y):
         super().__init__(
-            name = 'L',
+            name = 'B',
             sprites_dir = '../assets/bob',
-            pos = (x, y)
+            pos = (x+4, y+4) # +4 is a workaround to center sprite on floor
         )
 
 class Zombie(Character):
     def __init__(self, x, y):
         super().__init__(
-            name = 'K',
+            name = 'Z',
             # TODO: draw sprites for Zombie
             sprites_dir = '../assets/bob',
-            pos = (x, y)
+            pos = (x+4, y+4) # +4 is a workaround to center sprite on floor
         )
