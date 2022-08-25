@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 
+from game.level import *
 from objects.character import *
 from objects.wall import Wall
 from objects.door import Door
@@ -22,43 +23,20 @@ def main():
     background.fill((0, 0, 0))
     screen.blit(background, (0, 0))
 
+    # Level initialization
+    level = Level()
+    level.print_symbol_matrix()
+
     # Player initialization
-    alice = Alice(100, 100)
-    bob = Bob(10, 10)
-    zombie = Zombie(200, 200)
-    moving_sprites = pg.sprite.Group()
-    moving_sprites.add([alice, bob, zombie])
+    moving_sprites = level.characters
+    player1 = level.instances["characters"][0]
+    player2 = level.instances["characters"][1]
 
     # Map:
-    w1 = Wall(20, 20, is_visible=True)
-    w2 = Wall(25, 25, is_visible=False)
-    d1 = Door(400, 400, is_locked=True)
-    d2 = Door(300, 300, is_locked=False)
-    f1 = Floor(10, 150)
-    f2 = Floor(50, 150)
-    f3 = Floor(90, 150)
-    f4 = Floor(130, 150)
-    f5 = Floor(170, 150)
-    f6 = Floor(210, 150)
-    l0 = Life(500, 500, val=0)
-    l1 = Life(550, 500, val=1)
-    l2 = Life(600, 500, val=2)
-    l3 = Life(650, 500, val=3)
-    l4 = Life(700, 500, val=4)
-    l5 = Life(750, 500, val=5)
-    land = pg.sprite.Group()
-    land.add([w1, w2, d1, d2, f1, f2, f3, f4, f5, f6, l0, l1, l2, l3, l4, l5])
+    land = level.land
 
     # Objects:
-    k = Key(f1)
-    c3 = Coin(3, f2)
-    c5 = Coin(5, f3)
-    t1 = Trapdoor(f4)
-    t2 = Trapdoor(f5)
-    b = Button([t1, t2], f6)
-    b.press()
-    objects = pg.sprite.Group()
-    objects.add([k, c3, c5, t1, t2])
+    objects = level.objects
 
     # update the whole screen
     pg.display.update(screen)
@@ -70,24 +48,24 @@ def main():
                 pg.quit()
                 sys.exit()
             elif (event.type == pg.KEYDOWN):
-                # Alice
+                # player1
                 if event.key == K_a:
-                    alice.move('left')
+                    player1.move('left')
                 elif event.key == K_d:
-                    alice.move('right')
+                    player1.move('right')
                 elif event.key == K_w:
-                    alice.move('up')
+                    player1.move('up')
                 elif event.key == K_s:
-                    alice.move('down')
-                # Bob
+                    player1.move('down')
+                # player2
                 if event.key == K_LEFT:
-                    bob.move('left')
+                    player2.move('left')
                 elif event.key == K_RIGHT:
-                    bob.move('right')
+                    player2.move('right')
                 elif event.key == K_UP:
-                    bob.move('up')
+                    player2.move('up')
                 elif event.key == K_DOWN:
-                    bob.move('down')
+                    player2.move('down')
         # Drawing
         screen.blit(background, (0, 0))
         land.update()
