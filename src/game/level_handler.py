@@ -10,7 +10,7 @@ import pygame as pg
 from pygame.locals import *
 import sys
 
-class Level:
+class LevelHandler:
     """ Class for building and manipulating the level """
 
     def __init__(self):

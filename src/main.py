@@ -1,12 +1,6 @@
 #!/usr/bin/python3
 
-from game.level import *
-from objects.character import *
-from objects.wall import Wall
-from objects.door import Door
-from objects.item import *
-from objects.floor import Floor
-from objects.life import Life
+from game.level_handler import *
 
 import pygame as pg
 from pygame.locals import *
@@ -24,7 +18,7 @@ def main():
     screen.blit(background, (0, 0))
 
     # Level initialization
-    level = Level()
+    level = LevelHandler()
     level.print_current_map()
     player1 = level.instances["characters"][0]
     player2 = level.instances["characters"][1]
