@@ -37,41 +37,115 @@ class LevelHandler:
             print(" ".join(line))
 
     def create_instances(self):
+        # init temp variables
         land = []
         objects = []
         characters = []
+        matrix = []
         x_pixel = 100
         y_pixel = 100
+
+        # iterate the map to create the objects
         for line in self.levels[self.current_level]["map"]:
+            row = []
             for symbol in line:
-                if   symbol == "X":  land.append(Wall(x_pixel, y_pixel, False))
-                elif symbol == "W":  land.append(Wall(x_pixel, y_pixel, True))
-                elif symbol == "O":  land.append(Door(x_pixel, y_pixel, False))
-                elif symbol == "L":  land.append(Door(x_pixel, y_pixel, True))
+                if   symbol == "X":
+                    w = Wall(x_pixel, y_pixel, False)
+                    land.append(w)
+                    row.append(w)
+                elif symbol == "W":
+                    w = Wall(x_pixel, y_pixel, True)
+                    land.append(w)
+                    row.append(w)
+                elif symbol == "O":
+                    d = Door(x_pixel, y_pixel, False)
+                    land.append(d)
+                    row.append(d)
+                elif symbol == "L":
+                    d = Door(x_pixel, y_pixel, True)
+                    land.append(d)
+                    row.append(d)
 
                 elif symbol == "A":
                     land.append(Floor(x_pixel, y_pixel))  
-                    characters.append(Alice(x_pixel, y_pixel))
+                    a = Alice(x_pixel, y_pixel)
+                    characters.append(a)
+                    row.append(a)
                 elif symbol == "B":
                     land.append(Floor(x_pixel, y_pixel))  
-                    characters.append(Bob(x_pixel, y_pixel))
+                    b = Bob(x_pixel, y_pixel)
+                    characters.append(b)
+                    row.append(b)
                 elif symbol == "3":
                     f = Floor(x_pixel, y_pixel)
                     land.append(f)
-                    objects.append(Coin(3, f))
+                    c = Coin(3, f)
+                    objects.append(c)
+                    row.append(c)
                 elif symbol == "5":  
                     f = Floor(x_pixel, y_pixel)
                     land.append(f)
-                    objects.append(Coin(5, f))
+                    c = Coin(5, f)
+                    objects.append(c)
+                    row.append(c)
                 elif symbol == "K":
                     f = Floor(x_pixel, y_pixel)
                     land.append(f)
-                    objects.append(Key(f))
-                else: 
-                    land.append(Floor(x_pixel, y_pixel))                
+                    k = Key(f)
+                    objects.append(k)
+                    row.append(k)
+                elif symbol == "F":
+                    f = Floor(x_pixel, y_pixel)
+                    land.append(f)
+                    row.append(f)
+
+                elif symbol == "T":
+                    f = Floor(x_pixel, y_pixel)
+                    land.append(f)
+                    t = Trapdoor(f)
+                    objects.append(t)
+                    row.append(t)
+                elif symbol == "b":
+                    f = Floor(x_pixel, y_pixel)
+                    land.append(f)
+                    b = Button(f)
+                    objects.append(b)
+                    row.append(b)
+
+                # advance in X dimension
                 x_pixel += self.size_unit
+
+            # reset X dimension and advance Y dimension
+            matrix.append(row)
             x_pixel = 100
             y_pixel += self.size_unit
+
+        # Collect all trapdoors
+        # This leverages the fact that copying objects actually copies a references to it
+        try:
+            links_list = self.levels[self.current_level]["button-links"]
+            button_links = []
+            for button in links_list:
+                trapdoors = []
+                for trap_coords in button:
+                    x = trap_coords["x"]
+                    y = trap_coords["y"]
+                    if matrix[x][y].name == "T":
+                        trapdoors.append(matrix[x][y])
+                    else:
+                        print("Malformed button-links list points to non-trapdoor object")
+                button_links.append(trapdoors)
+
+            # Iterate over all objects to find buttons and link the trapdoors
+            current = 0
+            for o in objects:
+                if o.name == "b":
+                    o.link_trapdoors(button_links[current])
+                    current += 1
+        except:
+            pass
+
+        # collect instances in a dict and return
         return {"land":land, "objects": objects, "characters": characters}
 
     def create_sprite_groups(self):

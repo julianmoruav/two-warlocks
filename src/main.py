@@ -26,6 +26,11 @@ def main():
                  level.sprite_groups["objects"],
                  level.sprite_groups["characters"]]
 
+    for o in level.instances["objects"]:
+        if o.name == "b":
+            o.press()
+            break
+
     # update the whole screen
     pg.display.update(screen)
 
