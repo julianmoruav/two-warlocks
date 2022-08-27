@@ -175,6 +175,11 @@ class LevelHandler:
         # Update current level
         file_handler = open("game/current_level.txt", "w")
         next_level = int(self.current_level) + 1
+        
+        # If max level loop back to first level
+        if next_level == 10: 
+            next_level = 1
+
         self.current_level = str(next_level)
         file_handler.write(self.current_level)
 
