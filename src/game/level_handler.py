@@ -41,6 +41,7 @@ class LevelHandler:
         land = []
         objects = []
         characters = []
+        enemies = []
         matrix = []
         x_pixel = 100
         y_pixel = 100
@@ -76,6 +77,12 @@ class LevelHandler:
                     b = Bob(x_pixel, y_pixel)
                     characters.append(b)
                     row.append(b)
+                elif symbol == "Z":
+                    land.append(Floor(x_pixel, y_pixel))  
+                    z = Zombie(x_pixel, y_pixel)
+                    enemies.append(z)
+                    row.append(z)
+
                 elif symbol == "3":
                     f = Floor(x_pixel, y_pixel)
                     land.append(f)
@@ -146,21 +153,23 @@ class LevelHandler:
             pass
 
         # collect instances in a dict and return
-        return {"land":land, "objects": objects, "characters": characters}
+        return {"land":land, "objects": objects, "characters": characters, "enemies": enemies}
 
     def create_sprite_groups(self):
         # Create groups
         land = pg.sprite.Group()
         objects = pg.sprite.Group()
         characters = pg.sprite.Group()
+        enemies = pg.sprite.Group()
 
         # Add instances to the groups
         land.add(self.instances["land"])
         objects.add(self.instances["objects"])
         characters.add(self.instances["characters"])
+        enemies.add(self.instances["enemies"])
 
         # Collect them in a dict and return
-        return {"land":land, "objects": objects, "characters": characters}
+        return {"land":land, "objects": objects, "characters": characters, "enemies": enemies}
 
     def next_level(self):
         # Update current level

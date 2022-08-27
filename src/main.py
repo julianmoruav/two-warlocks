@@ -9,7 +9,7 @@ import sys
 def main():
     # Window initialization:
     pg.init()
-    size = (width, height) = (800, 600)
+    size = (width, height) = (1000, 600)
     screen = pg.display.set_mode(size, pg.SCALED)
     pg.display.set_caption('Two Warlocks')
     background = pg.Surface(screen.get_size())
@@ -24,6 +24,7 @@ def main():
     player2 = level.instances["characters"][1]
     drawables = [level.sprite_groups["land"],
                  level.sprite_groups["objects"],
+                 level.sprite_groups["enemies"],
                  level.sprite_groups["characters"]]
 
     for o in level.instances["objects"]:
@@ -66,6 +67,7 @@ def main():
                     player2 = level.instances["characters"][1]
                     drawables = [level.sprite_groups["land"],
                                 level.sprite_groups["objects"],
+                                level.sprite_groups["enemies"],
                                 level.sprite_groups["characters"]]
 
         # Drawing
