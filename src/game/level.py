@@ -17,10 +17,8 @@ class Level:
         self.levels = self.parse_levels("game/levels.json")
         self.current_level = self.read_current_level()
         self.size_unit = 32
-        self.land = pg.sprite.Group()
-        self.objects = pg.sprite.Group()
-        self.characters = pg.sprite.Group()
-        self.instances = self.create_and_group_instances()
+        self.instances = self.create_instances()
+        self.sprite_groups = self.create_sprite_groups()
         
     def read_current_level(self):
         file_handler = open("game/current_level.txt", "r")
@@ -38,7 +36,7 @@ class Level:
         for line in self.levels[self.current_level]["map"]:
             print(" ".join(line))
 
-    def create_and_group_instances(self):
+    def create_instances(self):
         land = []
         objects = []
         characters = []
@@ -74,9 +72,20 @@ class Level:
                 x_pixel += self.size_unit
             x_pixel = 100
             y_pixel += self.size_unit
-        self.land.add(land)
-        self.objects.add(objects)
-        self.characters.add(characters)
+        return {"land":land, "objects": objects, "characters": characters}
+
+    def create_sprite_groups(self):
+        # Create groups
+        land = pg.sprite.Group()
+        objects = pg.sprite.Group()
+        characters = pg.sprite.Group()
+
+        # Add instances to the groups
+        land.add(self.instances["land"])
+        objects.add(self.instances["objects"])
+        characters.add(self.instances["characters"])
+
+        # Collect them in a dict and return
         return {"land":land, "objects": objects, "characters": characters}
 
     def next_level(self):
@@ -87,9 +96,9 @@ class Level:
         file_handler.write(self.current_level)
 
         # Cleanup
-        self.land.empty()
-        self.objects.empty()
-        self.characters.empty()
+        for key in self.sprite_groups:
+            self.sprite_groups[key].empty()
 
-        # Update instances
-        self.instances = self.create_and_group_instances()
+        # Update instances and groups
+        self.instances = self.create_instances()
+        self.sprite_groups = self.create_sprite_groups()
