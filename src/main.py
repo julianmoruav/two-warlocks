@@ -25,7 +25,7 @@ def main():
 
     # Level initialization
     level = Level()
-    level.print_current_level()
+    level.print_current_map()
 
     # Player initialization
     moving_sprites = level.characters
@@ -66,6 +66,15 @@ def main():
                     player2.move('up')
                 elif event.key == K_DOWN:
                     player2.move('down')
+                # next level
+                elif event.key == K_RETURN:
+                    level.next_level()
+                    moving_sprites = level.characters
+                    player1 = level.instances["characters"][0]
+                    player2 = level.instances["characters"][1]
+                    land = level.land
+                    objects = level.objects
+
         # Drawing
         screen.blit(background, (0, 0))
         land.update()

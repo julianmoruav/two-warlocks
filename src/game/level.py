@@ -34,7 +34,7 @@ class Level:
         file_handler.close()
         return levels
 
-    def print_current_level(self):
+    def print_current_map(self):
         for line in self.levels[self.current_level]["map"]:
             print(" ".join(line))
 
@@ -78,3 +78,18 @@ class Level:
         self.objects.add(objects)
         self.characters.add(characters)
         return {"land":land, "objects": objects, "characters": characters}
+
+    def next_level(self):
+        # Update current level
+        file_handler = open("game/current_level.txt", "w")
+        next_level = int(self.current_level) + 1
+        self.current_level = str(next_level)
+        file_handler.write(self.current_level)
+
+        # Cleanup
+        self.land.empty()
+        self.objects.empty()
+        self.characters.empty()
+
+        # Update instances
+        self.instances = self.create_and_group_instances()
