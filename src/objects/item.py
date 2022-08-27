@@ -42,7 +42,7 @@ class Trapdoor(Item):
 
     def __init__(self, floor):
         super().__init__('../assets/items/opened_trapdoor.bmp', floor)
-        self.name = 'H'
+        self.name = 'T'
         self.is_active = True
         self.sprites = {
             'opened': pg.image.load('../assets/items/opened_trapdoor.bmp'),
@@ -64,9 +64,12 @@ class Trapdoor(Item):
 class Button(Item):
     """Class for the Button that interacts with the Trapdoor(s)."""
 
-    def __init__(self, trapdoors: list, floor):
+    def __init__(self, floor):
         super().__init__('../assets/items/button.bmp', floor)
-        self.name = 'B'
+        self.name = 'b'
+        self.trapdoors = []
+
+    def link_trapdoors(self, trapdoors):
         self.trapdoors = trapdoors
 
     def press(self):
