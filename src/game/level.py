@@ -5,6 +5,7 @@ from objects.item import *
 from objects.floor import Floor
 from objects.life import Life
 
+import json
 import pygame as pg
 from pygame.locals import *
 import sys
@@ -13,10 +14,8 @@ class Level:
     """ Class for building and manipulating the level """
 
     def __init__(self):
+        self.levels = self.parse_levels("game/levels.json")
         self.current_level = self.read_current_level()
-        self.level_file = f"game/levels/{self.current_level}/level.txt"
-        self.buttons_dir = f"game/levels/{self.current_level}/buttons"
-        self.symbol_matrix = self.parse_level(self.level_file)
         self.size_unit = 32
         self.land = pg.sprite.Group()
         self.objects = pg.sprite.Group()
@@ -24,20 +23,19 @@ class Level:
         self.instances = self.create_and_group_instances()
         
     def read_current_level(self):
-        file_handler = open("game/levels/current_level.txt", "r")
+        file_handler = open("game/current_level.txt", "r")
         line = file_handler.readline().strip()
         file_handler.close()
-        return int(line)
+        return line
 
-    def parse_level(self, level_file: str):
-        matrix = []
-        file_handler = open(level_file, 'r')
-        for line in file_handler:
-            matrix.append(line.split())
-        return matrix
+    def parse_levels(self, levels_file):
+        file_handler = open(levels_file, 'r')
+        levels = json.load(file_handler)
+        file_handler.close()
+        return levels
 
-    def print_symbol_matrix(self):
-        for line in self.symbol_matrix:
+    def print_current_level(self):
+        for line in self.levels[self.current_level]["map"]:
             print(" ".join(line))
 
     def create_and_group_instances(self):
@@ -46,7 +44,7 @@ class Level:
         characters = []
         x_pixel = 100
         y_pixel = 100
-        for line in self.symbol_matrix:
+        for line in self.levels[self.current_level]["map"]:
             for symbol in line:
                 if   symbol == "X":  land.append(Wall(x_pixel, y_pixel, False))
                 elif symbol == "W":  land.append(Wall(x_pixel, y_pixel, True))

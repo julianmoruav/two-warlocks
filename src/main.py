@@ -25,7 +25,7 @@ def main():
 
     # Level initialization
     level = Level()
-    level.print_symbol_matrix()
+    level.print_current_level()
 
     # Player initialization
     moving_sprites = level.characters
