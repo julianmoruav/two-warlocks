@@ -26,17 +26,11 @@ def main():
     # Level initialization
     level = Level()
     level.print_current_map()
-
-    # Player initialization
-    moving_sprites = level.sprite_groups["characters"]
     player1 = level.instances["characters"][0]
     player2 = level.instances["characters"][1]
-
-    # Map:
-    land = level.sprite_groups["land"]
-
-    # Objects:
-    objects = level.sprite_groups["objects"]
+    drawables = [level.sprite_groups["land"],
+                 level.sprite_groups["objects"],
+                 level.sprite_groups["characters"]]
 
     # update the whole screen
     pg.display.update(screen)
@@ -69,20 +63,17 @@ def main():
                 # next level
                 elif event.key == K_RETURN:
                     level.next_level()
-                    moving_sprites = level.sprite_groups["characters"]
                     player1 = level.instances["characters"][0]
                     player2 = level.instances["characters"][1]
-                    land = level.sprite_groups["land"]
-                    objects = level.sprite_groups["objects"]
+                    drawables = [level.sprite_groups["land"],
+                                level.sprite_groups["objects"],
+                                level.sprite_groups["characters"]]
 
         # Drawing
         screen.blit(background, (0, 0))
-        land.update()
-        land.draw(screen)
-        objects.update()
-        objects.draw(screen)
-        moving_sprites.update()
-        moving_sprites.draw(screen)
+        for d in drawables:
+            d.update()
+            d.draw(screen)
         pg.display.flip()
         pg.time.delay(75)
 
