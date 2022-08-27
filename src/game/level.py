@@ -67,6 +67,10 @@ class Level:
                     f = Floor(x_pixel, y_pixel)
                     land.append(f)
                     objects.append(Coin(5, f))
+                elif symbol == "K":
+                    f = Floor(x_pixel, y_pixel)
+                    land.append(f)
+                    objects.append(Key(f))
                 else: 
                     land.append(Floor(x_pixel, y_pixel))                
                 x_pixel += self.size_unit
