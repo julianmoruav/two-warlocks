@@ -1,0 +1,7 @@
+X L X W W W X
+X F W 5 F K X
+X F F 5 X F X
+X X X F X F X
+X W W F 5 F X
+X A B F X X X
+X X X X X X X
