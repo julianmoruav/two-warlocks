@@ -90,8 +90,7 @@ class Alice(Character):
     def __init__(self, x, y):
         super().__init__(
             name = 'A',
-            # TODO: draw sprites for Alice
-            sprites_dir = '../assets/bob',
+            sprites_dir = '../assets/alice',
             pos = (x+4, y+4) # +4 is a workaround to center sprite on floor
         )
 
