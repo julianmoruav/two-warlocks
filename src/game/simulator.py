@@ -1,6 +1,7 @@
 from game.globals import TILE_SIZE
 from objects.wall import Wall
 from objects.door import Door
+from objects.life import Life
 import pygame as pg
 
 class Probe:
@@ -15,6 +16,7 @@ class Simulator:
 
     def __init__(self, instances):
         self.set_instances(instances)
+        self.life = Life(0, 0)
 
     def set_instances(self, instances):
         self.land = instances["land"]
@@ -25,6 +27,9 @@ class Simulator:
     def play_character(self, character, direction):
         if self.is_move_legal(character, direction):
             character.move(direction)
+            self.life.descrease_moves()
+            if not self.life.is_alive():
+                character.die()
 
     def is_move_legal(self, character, direction):
         colliders_dict = self.anticipate_colliders(character, direction)

@@ -18,6 +18,7 @@ class Character(pg.sprite.Sprite):
         self.current_animation_step = 0
         self.max_animation_steps = 8
         self.speed = 4
+        self.is_dead = False
 
     def load_sprites(self, directory: str):
         sprites_dict = dict()
@@ -53,13 +54,15 @@ class Character(pg.sprite.Sprite):
         self.current_animation_step = 0
         
     def update(self):
-        if self.is_moving == True:
+        if self.is_moving:
             if self.current_animation_step < self.max_animation_steps:
                 self.current_animation_step += 1
                 self.step(self.current_animation_step)
             else:
                 self.is_moving = False
                 self.image = self.sprites[self.face_direction][0]
+        elif self.is_dead:
+            self.image = self.sprites["dead"][0]
 
     def get_neighbor_coords(self):
         image_w = self.image.get_width()
@@ -73,6 +76,9 @@ class Character(pg.sprite.Sprite):
             "right": (mid_x + TILE_SIZE, mid_y),
         }
         
+    def die(self):
+        self.is_dead = True
+
 class Alice(Character):
     def __init__(self, x, y):
         super().__init__(

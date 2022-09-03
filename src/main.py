@@ -34,6 +34,7 @@ def main():
 
     # Simulator
     sim = Simulator(level.instances)
+    drawables[0].add(sim.life)
 
     # update the whole screen
     pg.display.update(screen)
@@ -67,12 +68,14 @@ def main():
                 if event.key == K_RETURN:
                     level.next_level()
                     sim.set_instances(level.instances)
+                    sim.life.lives = 3
                     alice = level.instances["characters"][0]
                     bob = level.instances["characters"][1]
                     drawables = [level.sprite_groups["land"],
                                 level.sprite_groups["objects"],
                                 level.sprite_groups["enemies"],
                                 level.sprite_groups["characters"]]
+                    drawables[0].add(sim.life)
 
         # Drawing
         screen.blit(background, (0, 0))
