@@ -1,3 +1,4 @@
+from game.globals import TILE_SIZE
 from objects.character import *
 from objects.wall import Wall
 from objects.door import Door
@@ -16,7 +17,6 @@ class LevelHandler:
     def __init__(self):
         self.levels = self.parse_levels("game/levels.json")
         self.current_level = self.read_current_level()
-        self.size_unit = 32
         self.instances = self.create_instances()
         self.sprite_groups = self.create_sprite_groups()
         
@@ -120,12 +120,12 @@ class LevelHandler:
                     row.append(b)
 
                 # advance in X dimension
-                x_pixel += self.size_unit
+                x_pixel += TILE_SIZE
 
             # reset X dimension and advance Y dimension
             matrix.append(row)
             x_pixel = 100
-            y_pixel += self.size_unit
+            y_pixel += TILE_SIZE
 
         # Collect all trapdoors
         # This leverages the fact that copying objects actually copies a references to it
