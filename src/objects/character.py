@@ -1,4 +1,4 @@
-from game.globals import sprites_files
+from game.globals import *
 import pygame as pg
 
 class Character(pg.sprite.Sprite):
@@ -61,6 +61,17 @@ class Character(pg.sprite.Sprite):
                 self.is_moving = False
                 self.image = self.sprites[self.face_direction][0]
 
+    def get_neighbor_coords(self):
+        image_w = self.image.get_width()
+        image_h = self.image.get_height()
+        mid_x = self.rect.x + image_w/2
+        mid_y = self.rect.y + image_h/2
+        return {
+            "up": (mid_x, mid_y - TILE_SIZE),
+            "down": (mid_x, mid_y + TILE_SIZE),
+            "left": (mid_x - TILE_SIZE, mid_y),
+            "right": (mid_x + TILE_SIZE, mid_y),
+        }
         
 class Alice(Character):
     def __init__(self, x, y):
