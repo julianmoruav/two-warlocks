@@ -14,8 +14,8 @@ class Life(pg.sprite.Sprite):
     def is_alive(self):
         return self.lives != 0
 
-    def descrease_moves(self):
-        if self.is_alive:
+    def decrease_moves(self):
+        if self.is_alive():
             self.lives -= 1
 
     def update(self):
