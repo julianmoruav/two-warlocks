@@ -79,8 +79,9 @@ def main():
 
         # Simulate world
         sim.move_zombies()
-        sim.check_collisions()
-        sim.check_lives()
+        if not alice.is_moving and not bob.is_moving:
+            sim.check_collisions()
+            sim.check_lives()
 
         # Drawing
         screen.blit(background, (0, 0))
@@ -89,6 +90,36 @@ def main():
             d.draw(screen)
         pg.display.flip()
         pg.time.delay(75)
+
+        # check win/loss conditions
+        if sim.won:
+            sim.won = False
+            level.next_level()
+            sim.set_instances(level.instances)
+            sim.life.lives = 3
+            sim.zombie_energy = 0
+            alice = level.instances["characters"][0]
+            bob = level.instances["characters"][1]
+            drawables = [level.sprite_groups["land"],
+                        level.sprite_groups["objects"],
+                        level.sprite_groups["enemies"],
+                        level.sprite_groups["characters"]]
+            drawables[0].add(sim.life)
+            pg.time.delay(1000)
+        elif sim.lost:
+            sim.lost = False
+            level.reset_level()
+            sim.set_instances(level.instances)
+            sim.life.lives = 3
+            sim.zombie_energy = 0
+            alice = level.instances["characters"][0]
+            bob = level.instances["characters"][1]
+            drawables = [level.sprite_groups["land"],
+                        level.sprite_groups["objects"],
+                        level.sprite_groups["enemies"],
+                        level.sprite_groups["characters"]]
+            drawables[0].add(sim.life)
+            pg.time.delay(1000)
 
 if __name__ == '__main__':
     main()

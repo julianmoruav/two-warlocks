@@ -26,6 +26,8 @@ class Simulator:
         self.set_instances(instances)
         self.life = Life(0, 0)
         self.zombie_energy = 0
+        self.won = False
+        self.lost = False
 
     def set_instances(self, instances):
         self.land = instances["land"]
@@ -50,8 +52,8 @@ class Simulator:
 
     def is_move_legal(self, colliders_dict):
         # check lives
-        # if not self.life.is_alive():
-        #     return False
+        if not self.life.is_alive():
+            return False
 
         # character cannot go over other characters
         if colliders_dict["characters"] is not None:
@@ -97,13 +99,13 @@ class Simulator:
             # check collision against door:
             if type(colliders_dict["land"]) == Door:
                 if not colliders_dict["land"].is_locked:
-                    # TODO: communicate win condition to game loop
-                    print("You won!")
+                    self.won = True
                     return
 
             # check collision against enemy:
             if colliders_dict["enemies"] is not None:
                 character.die()
+                self.lost = True
                 return
 
             # check collision against other objects
@@ -124,6 +126,7 @@ class Simulator:
             if type(obj) == Trapdoor:
                 if obj.is_active:
                     character.die()
+                    self.lost = True
 
     def current_colliders(self, character):
         l_collider = first_of(pg.sprite.spritecollide(character, self.land, False))
@@ -141,10 +144,10 @@ class Simulator:
     def check_lives(self):
         p1 = self.characters[0]
         p2 = self.characters[1]
-        if (not p1.is_moving) and (not p2.is_moving):
-            if not self.life.is_alive():
-                p1.die()
-                p2.die() 
+        if not self.life.is_alive():
+            p1.die()
+            p2.die()
+            self.lost = True
 
     def move_zombies(self):
         for z in self.enemies:

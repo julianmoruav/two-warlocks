@@ -172,16 +172,24 @@ class LevelHandler:
         return {"land":land, "objects": objects, "characters": characters, "enemies": enemies}
 
     def next_level(self):
-        # Update current level
-        file_handler = open("game/current_level.txt", "w")
         next_level = int(self.current_level) + 1
+        self.change_level(next_level)
+
+    def reset_level(self):
+        next_level = int(self.current_level)
+        self.change_level(next_level)
         
+    def change_level(self, num):
         # If max level loop back to first level
+        next_level = num
         if next_level == 10: 
             next_level = 1
 
+        # Update current level
         self.current_level = str(next_level)
+        file_handler = open("game/current_level.txt", "w")
         file_handler.write(self.current_level)
+        file_handler.close()
 
         # Cleanup
         for key in self.sprite_groups:
