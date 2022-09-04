@@ -76,6 +76,18 @@ def main():
                                 level.sprite_groups["enemies"],
                                 level.sprite_groups["characters"]]
                     drawables[0].add(sim.life)
+                if event.key == K_r:
+                    level.reset_level()
+                    sim.set_instances(level.instances)
+                    sim.life.lives = 3
+                    sim.zombie_energy = 0
+                    alice = level.instances["characters"][0]
+                    bob = level.instances["characters"][1]
+                    drawables = [level.sprite_groups["land"],
+                                level.sprite_groups["objects"],
+                                level.sprite_groups["enemies"],
+                                level.sprite_groups["characters"]]
+                    drawables[0].add(sim.life)
 
         # Simulate world
         sim.move_zombies()
@@ -105,7 +117,7 @@ def main():
                         level.sprite_groups["enemies"],
                         level.sprite_groups["characters"]]
             drawables[0].add(sim.life)
-            pg.time.delay(1000)
+            pg.time.delay(500)
         elif sim.lost:
             sim.lost = False
             level.reset_level()
