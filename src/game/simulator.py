@@ -185,7 +185,7 @@ class Simulator:
         colliders_d = self.anticipate_colliders(zombie, "down")
 
         # from the signs in the vector determine the direction to go
-        if x < y: # closer to move horizontally
+        if abs(x) < abs(y): # closer to move horizontally
             if x < 0:
                 if self.is_zombie_move_legal(colliders_l): return "left"
                 elif y < 0:
