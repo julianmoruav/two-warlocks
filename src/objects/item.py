@@ -68,6 +68,7 @@ class Button(Item):
         super().__init__('../assets/items/button.bmp', floor)
         self.name = 'b'
         self.trapdoors = []
+        self.is_pressed = False
 
     def link_trapdoors(self, trapdoors):
         self.trapdoors = trapdoors

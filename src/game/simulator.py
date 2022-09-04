@@ -2,6 +2,7 @@ from game.globals import TILE_SIZE
 from objects.wall import Wall
 from objects.door import Door
 from objects.life import Life
+from objects.item import *
 import pygame as pg
 
 class Probe:
@@ -31,16 +32,22 @@ class Simulator:
         self.characters = instances["characters"]
         self.enemies = instances["enemies"]
 
-    def play_character(self, character, direction):
-        colliders_dict = self.anticipate_colliders(character, direction)
+    def unlock_door(self):
+        for i in self.land:
+            if type(i) == Door:
+                i.unlock()
 
-        if self.is_move_legal(colliders_dict):
+    def move_character(self, character, direction):
+        anticipated_colliders = self.anticipate_colliders(character, direction)
+        if self.is_move_legal(anticipated_colliders):
             character.move(direction)
-            self.life.descrease_moves()
-            if not self.life.is_alive():
-                character.die()
+            self.life.decrease_moves()
 
     def is_move_legal(self, colliders_dict):
+        # check lives
+        # if not self.life.is_alive():
+        #     return False
+
         # character cannot go over other characters
         if colliders_dict["characters"] is not None:
             return False
@@ -69,3 +76,61 @@ class Simulator:
         e_collider = first_of(pg.sprite.spritecollide(probe, self.enemies, False))
 
         return {"land": l_collider, "objects": o_collider, "characters": c_collider, "enemies": e_collider}
+
+    def check_collisions(self):
+        self.release_button()
+        for character in self.characters:
+            # get current collisions:
+            colliders_dict = self.current_colliders(character)
+
+            # check collision against door:
+            if type(colliders_dict["land"]) == Door:
+                if not colliders_dict["land"].is_locked:
+                    # TODO: communicate win condition to game loop
+                    print("You won!")
+                    return
+
+            # check collision against enemy:
+            if colliders_dict["enemies"] is not None:
+                character.die()
+                return
+
+            # check collision against other objects
+            obj = colliders_dict["objects"]
+            if type(obj) == Button:
+                obj.press()
+
+            if type(obj) == Key:
+                self.unlock_door()
+                obj.kill()
+                self.objects.remove(obj)
+
+            if type(obj) == Coin:
+                self.life.lives = obj.value
+                obj.kill()
+                self.objects.remove(obj)
+
+            if type(obj) == Trapdoor:
+                if obj.is_active:
+                    character.die()
+
+    def current_colliders(self, character):
+        l_collider = first_of(pg.sprite.spritecollide(character, self.land, False))
+        o_collider = first_of(pg.sprite.spritecollide(character, self.objects, False))
+        e_collider = first_of(pg.sprite.spritecollide(character, self.enemies, False))
+        return {"land": l_collider, "objects": o_collider, "enemies": e_collider}
+    
+    def release_button(self):
+        for obj in self.objects:
+            if type(obj) == Button:
+                pressed_button = first_of(pg.sprite.spritecollide(obj, self.characters, False))
+                if pressed_button == None:
+                    obj.release()
+
+    def check_lives(self):
+        p1 = self.characters[0]
+        p2 = self.characters[1]
+        if (not p1.is_moving) and (not p2.is_moving):
+            if not self.life.is_alive():
+                p1.die()
+                p2.die() 

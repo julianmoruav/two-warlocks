@@ -48,22 +48,22 @@ def main():
             elif (event.type == pg.KEYDOWN) and (not alice.is_moving) and (not bob.is_moving):
                 # alice
                 if event.key == K_a:
-                    sim.play_character(alice, 'left')
+                    sim.move_character(alice, 'left')
                 elif event.key == K_d:
-                    sim.play_character(alice, 'right')
+                    sim.move_character(alice, 'right')
                 elif event.key == K_w:
-                    sim.play_character(alice, 'up')
+                    sim.move_character(alice, 'up')
                 elif event.key == K_s:
-                    sim.play_character(alice, 'down')
+                    sim.move_character(alice, 'down')
                 # bob
                 if event.key == K_LEFT:
-                    sim.play_character(bob, 'left')
+                    sim.move_character(bob, 'left')
                 elif event.key == K_RIGHT:
-                    sim.play_character(bob, 'right')
+                    sim.move_character(bob, 'right')
                 elif event.key == K_UP:
-                    sim.play_character(bob, 'up')
+                    sim.move_character(bob, 'up')
                 elif event.key == K_DOWN:
-                    sim.play_character(bob, 'down')
+                    sim.move_character(bob, 'down')
                 # next level
                 if event.key == K_RETURN:
                     level.next_level()
@@ -76,6 +76,10 @@ def main():
                                 level.sprite_groups["enemies"],
                                 level.sprite_groups["characters"]]
                     drawables[0].add(sim.life)
+
+        # Simulate world
+        sim.check_collisions()
+        sim.check_lives()
 
         # Drawing
         screen.blit(background, (0, 0))
