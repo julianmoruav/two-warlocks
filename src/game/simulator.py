@@ -84,6 +84,12 @@ class Simulator:
 
     def check_collisions(self):
         self.release_button()
+        for zombie in self.enemies:
+            colliders_dict = self.current_colliders(zombie)
+            obj = colliders_dict["objects"]
+            if type(obj) == Button:
+                obj.press()
+
         for character in self.characters:
             # get current collisions:
             colliders_dict = self.current_colliders(character)
