@@ -25,6 +25,7 @@ class Simulator:
     def __init__(self, instances):
         self.set_instances(instances)
         self.life = Life(0, 0)
+        self.zombie_energy = 0
 
     def set_instances(self, instances):
         self.land = instances["land"]
@@ -42,6 +43,10 @@ class Simulator:
         if self.is_move_legal(anticipated_colliders):
             character.move(direction)
             self.life.decrease_moves()
+
+            # update zombie energy for every player turn
+            if self.zombie_energy != 3:
+                self.zombie_energy += 1
 
     def is_move_legal(self, colliders_dict):
         # check lives
@@ -134,3 +139,86 @@ class Simulator:
             if not self.life.is_alive():
                 p1.die()
                 p2.die() 
+
+    def move_zombies(self):
+        for z in self.enemies:
+            self.move_zombie(z)
+
+    def move_zombie(self, zombie):
+        direction = self.zombie_smell_direction(zombie)
+        if self.zombie_energy == 3:
+            self.zombie_energy = 0
+            zombie.move(direction)
+        
+    def zombie_smell_direction(self, zombie):
+        # aliases for readability
+        p1 = self.characters[0]
+        p2 = self.characters[1]
+        p1_pos = (p1.rect.x, p1.rect.y)
+        p2_pos = (p2.rect.x, p2.rect.y)
+        z_pos = (zombie.rect.x, zombie.rect.y)
+        
+        # difference in positions
+        vector_to_p1 = (p1_pos[0] - z_pos[0], p1_pos[1] - z_pos[1])
+        vector_to_p2 = (p2_pos[0] - z_pos[0], p2_pos[1] - z_pos[1])
+
+        # Manhattan distance 
+        distance_to_p1 = abs(vector_to_p1[0]) + abs(vector_to_p1[1])
+        distance_to_p2 = abs(vector_to_p2[0]) + abs(vector_to_p2[1])
+
+        # Go towards closer player
+        if distance_to_p1 < distance_to_p2:
+            (x, y) = vector_to_p1
+        else:
+            (x, y) = vector_to_p2
+
+        # Check collisions in all directions
+        colliders_l = self.anticipate_colliders(zombie, "left")
+        colliders_r = self.anticipate_colliders(zombie, "right")
+        colliders_u = self.anticipate_colliders(zombie, "up")
+        colliders_d = self.anticipate_colliders(zombie, "down")
+
+        # from the signs in the vector determine the direction to go
+        if x < y: # closer to move horizontally
+            if x < 0:
+                if self.is_zombie_move_legal(colliders_l): return "left"
+                elif y < 0:
+                    if self.is_zombie_move_legal(colliders_u): return "up"
+                    elif self.is_zombie_move_legal(colliders_d): return "down"
+                    else: return "right"
+            else:
+                if self.is_zombie_move_legal(colliders_r): return "right"
+                elif y < 0 :
+                    if self.is_zombie_move_legal(colliders_u): return "up"
+                    elif self.is_zombie_move_legal(colliders_d): return "down"
+                    else: return "left"
+        else: # closer to move vertically
+            if y < 0: 
+                if self.is_zombie_move_legal(colliders_u): return "up"
+                elif x < 0:
+                    if self.is_zombie_move_legal(colliders_l): return "left"
+                    elif self.is_zombie_move_legal(colliders_r): return "right"
+                    else: return "down"
+            else:
+                if self.is_zombie_move_legal(colliders_d): return "down"
+                elif x < 0:
+                    if self.is_zombie_move_legal(colliders_l): return "left"
+                    elif self.is_zombie_move_legal(colliders_r): return "right"
+                    else: return "up"
+        
+    def is_zombie_move_legal(self, colliders_dict):
+        # zombies cannot go over other zombies
+        if colliders_dict["enemies"] is not None:
+            return False
+
+        i = colliders_dict["land"]
+        # zombies cannot go through walls
+        if type(i) == Wall:
+            return False
+
+        # zombies cannot go through doors
+        if type(i) == Door:
+            return False
+
+        # if none of the above then it is a legal move 
+        return True

@@ -78,6 +78,7 @@ def main():
                     drawables[0].add(sim.life)
 
         # Simulate world
+        sim.move_zombies()
         sim.check_collisions()
         sim.check_lives()
 
