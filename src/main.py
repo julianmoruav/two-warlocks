@@ -90,8 +90,8 @@ def main():
                     drawables[0].add(sim.life)
 
         # Simulate world
-        sim.move_zombies()
         if not alice.is_moving and not bob.is_moving:
+            sim.move_zombies()
             sim.check_collisions()
             sim.check_lives()
 

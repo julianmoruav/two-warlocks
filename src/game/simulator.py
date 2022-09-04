@@ -154,9 +154,9 @@ class Simulator:
             self.move_zombie(z)
 
     def move_zombie(self, zombie):
-        direction = self.zombie_smell_direction(zombie)
         if self.zombie_energy == 3:
             self.zombie_energy = 0
+            direction = self.zombie_smell_direction(zombie)
             zombie.move(direction)
         
     def zombie_smell_direction(self, zombie):
@@ -187,7 +187,23 @@ class Simulator:
         colliders_u = self.anticipate_colliders(zombie, "up")
         colliders_d = self.anticipate_colliders(zombie, "down")
 
-        # from the signs in the vector determine the direction to go
+        # Check if character is in the same row or col
+        if x == 0: # same col
+            if y < 0:
+                if self.is_zombie_move_legal(colliders_u): return "up"
+                elif self.is_zombie_move_legal(colliders_d): return "down"
+            else:
+                if self.is_zombie_move_legal(colliders_d): return "down"
+                elif self.is_zombie_move_legal(colliders_u): return "up"
+        if y == 0: # same row
+            if x < 0:
+                if self.is_zombie_move_legal(colliders_l): return "left"
+                elif self.is_zombie_move_legal(colliders_r): return "right"
+            else:
+                if self.is_zombie_move_legal(colliders_r): return "right"
+                elif self.is_zombie_move_legal(colliders_l): return "left"
+
+        # check other rows and cols.
         if abs(x) < abs(y): # closer to move horizontally
             if x < 0:
                 if self.is_zombie_move_legal(colliders_l): return "left"
@@ -195,11 +211,19 @@ class Simulator:
                     if self.is_zombie_move_legal(colliders_u): return "up"
                     elif self.is_zombie_move_legal(colliders_d): return "down"
                     else: return "right"
+                else:
+                    if self.is_zombie_move_legal(colliders_d): return "down"
+                    elif self.is_zombie_move_legal(colliders_u): return "up"
+                    else: return "left"
             else:
                 if self.is_zombie_move_legal(colliders_r): return "right"
                 elif y < 0 :
                     if self.is_zombie_move_legal(colliders_u): return "up"
                     elif self.is_zombie_move_legal(colliders_d): return "down"
+                    else: return "left"
+                else:
+                    if self.is_zombie_move_legal(colliders_d): return "down"
+                    elif self.is_zombie_move_legal(colliders_u): return "up"
                     else: return "left"
         else: # closer to move vertically
             if y < 0: 
@@ -208,12 +232,20 @@ class Simulator:
                     if self.is_zombie_move_legal(colliders_l): return "left"
                     elif self.is_zombie_move_legal(colliders_r): return "right"
                     else: return "down"
+                else:
+                    if self.is_zombie_move_legal(colliders_r): return "right"
+                    elif self.is_zombie_move_legal(colliders_l): return "left"
+                    else: return "down"
             else:
                 if self.is_zombie_move_legal(colliders_d): return "down"
                 elif x < 0:
                     if self.is_zombie_move_legal(colliders_l): return "left"
                     elif self.is_zombie_move_legal(colliders_r): return "right"
                     else: return "up"
+                else:
+                    if self.is_zombie_move_legal(colliders_r): return "right"
+                    elif self.is_zombie_move_legal(colliders_l): return "left"
+                    else: return "down"
         
     def is_zombie_move_legal(self, colliders_dict):
         # zombies cannot go over other zombies
