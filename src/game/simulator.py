@@ -144,7 +144,7 @@ class Simulator:
     def check_lives(self):
         p1 = self.characters[0]
         p2 = self.characters[1]
-        if not self.life.is_alive():
+        if not self.life.is_alive() and not self.won:
             p1.die()
             p2.die()
             self.lost = True
