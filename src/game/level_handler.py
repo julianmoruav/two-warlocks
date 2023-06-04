@@ -127,6 +127,10 @@ class LevelHandler:
             x_pixel = 100
             y_pixel += TILE_SIZE
 
+        # guarantee that Alice is the first character in the list and Bob the second
+        if characters[0].name is not "A":
+            characters = [characters[1], characters[0]]
+
         # Collect all trapdoors
         # This leverages the fact that copying objects actually copies a references to it
         try:
