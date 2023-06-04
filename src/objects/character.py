@@ -99,7 +99,6 @@ class Zombie(Character):
     def __init__(self, x, y):
         super().__init__(
             name = 'Z',
-            # TODO: draw sprites for Zombie
-            sprites_dir = '../assets/bob',
+            sprites_dir = '../assets/zombie',
             pos = (x+4, y+4) # +4 is a workaround to center sprite on floor
         )
